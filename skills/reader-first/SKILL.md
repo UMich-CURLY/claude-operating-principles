@@ -62,7 +62,7 @@ were waiting on lost inside a status.
   internal process and provenance counters go to the internal record.
 - **Text sent under someone else's name states only their facts and needs, in their voice and
   in the destination's format.** A paste target that cannot render tables gets plain bullets in
-  a code block.
+  a code block. Such a draft is recommended for sending only after an independent refuter has checked that exact version, sentence by sentence, against its sources (`ground-truth-discipline`, Principle 4); the moment any claim falls, its top line becomes DO NOT SEND with the fallen claims listed. *(Receipt: a reply drafted for a colleague failed 4 sentences on one check and, revised, 18 of about 47 on the next.)*
 
 ## Tone
 

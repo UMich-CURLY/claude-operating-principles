@@ -39,7 +39,7 @@ discipline, the assistant's included, is load-bearing.
   Before a guard switches from warning to refusing, it is run over everything already queued or in
   flight; what it would refuse is fixed or registered first, or the switch stops the work it was meant
   to guard. *(Receipt: a run-name guard switched from warn to enforce refused two queued training
-  dispatches whose tags were not yet registered.)*
+  dispatches whose tags were not yet registered.)* A new automated actor that changes shared state (a sweeper, an auto-parker, a cleaner) likewise only logs what it would do until one log has been reviewed. *(Receipt: a new queue sweep parked four evaluations the principal had decided to keep, and parked them again three minutes after they were restored.)*
 - **Provenance travels with the artifact, never beside it.** Each run writes one contract line into
   its own stamp and its stored configuration: commit, rig or environment marker, every setting that
   changes what the model sees or how the system moves, and the data members actually consumed.
@@ -52,7 +52,7 @@ discipline, the assistant's included, is load-bearing.
   that changes the result, so two different results never share one; a readable run name stays readable,
   and the settings appear as explicit suffixes. *(Receipt: evaluations of one checkpoint with an input
   on and off got the same tag; the second was refused as "already running" and would otherwise have
-  reused the first's numbers.)*
+  reused the first's numbers.)* A read of a switch (an input on or off, a flag) records what the subject actually received under each arm, and the grader refuses a pair whose recorded inputs are identical; before its first comparison, a new input is shown to move the output (`ground-truth-discipline`, positive case). *(Receipt: on and off reads of a new input were fed the same frame for days, and 'the model ignores the input' reached the principal before anyone checked the instrument.)*
   The same key binds deferred and named things: a waiter executes only the content it
   verified and refuses if its pointer moved, and an artifact a configuration names is
   write-once (conditional write, content-hash check; a rebuild takes a new name). A reprocess
@@ -73,7 +73,7 @@ discipline, the assistant's included, is load-bearing.
   member by member, and its health counters (skipped or non-finite steps, step rate) are normal.
   Any miss stops the run, and the cause enters the ledger before any re-dispatch. Nothing is armed
   on the run's result until this check has passed. *(Receipt: two runs skipping 16 and 24 percent of
-  their steps read as healthy for an hour because the watcher checked only that steps advanced.)*
+  their steps read as healthy for an hour because the watcher checked only that steps advanced.)* Every other action (a push, a queue entry, a read, a handoff) likewise writes its expected effect and a deadline, and a checker on its own cadence compares them with reality and escalates a miss at the stage that failed; a read whose input held none of the cases it measures reports NOT ANSWERED, never done. Whoever runs the loop reports each hand fix, correction from the principal and incident at once as a gap with its smallest enforcement in code; a gap fixed by hand twice becomes a build item. *(Receipt: in one afternoon a push request went unseen for an hour, a dry run died silently, two nodes idled 2.5 h because a floor check counted per node type instead of per free node, and a run ran 7x slow; the principal found each, the system none.)*
 - **Agents build; they do not operate.** An agent never launches, cancels, commits, pushes or
   writes to a shared store; it produces files under a scratch directory, with the forbidden list in
   its brief. Each output is verified by a check that fails without it before it is applied. The

@@ -41,8 +41,8 @@ For any action that costs >30 minutes of work, commits to an architectural/struc
 5. **After the gate fires:**
    - **Pass** → proceed with the big action. But a pass licenses only what it asserted. Before reusing the *same configuration* at larger scale, read the metrics the gate did **not** assert on — cost, throughput, utilization, wall-clock, memory. A correctness gate certifies correctness, not fitness-for-scale, and the disqualifying number is often already sitting in the passing run's telemetry.
    - **Pass with a suspiciously conservative setting** → treat it as a possible fossilized workaround. A value that disables prefetch, concurrency, caching, or batching may exist because an unresolved failure once made it necessary, with the reason recorded nowhere. Find out what breaks when you raise it *before* scaling; that failure is a latent defect, not a preference.
-   - **Fail** → execute the fallback. Do not retry the big version without re-gating.
-   - **Ambiguous** → narrow the gate or run one more cheap experiment. Do not proceed on hope.
+   - **Fail** → say why first (the measured mechanism, or the hypothesis and the cheapest test that settles it), then execute the fallback. Do not retry the big version without re-gating. A fail ends an attempt, not the goal: when the goal stays, the fallback is the next attempt, built and checked before the gate reads. *(Receipt: an arm was called failed with no mechanism while its prepared alternative sat unread 18 h and two nodes idled; its trained weights showed the cause in minutes, the new input's layers had barely moved from zero.)*
+   - **Ambiguous** → narrow the gate or run one more cheap experiment. Do not proceed on hope. A gate that passes one bar widely and misses another narrowly is ambiguous, not failed: write the prediction, then send it to the decisive test.
 
 ## Templates
 
@@ -143,7 +143,7 @@ you may be overfitting the decision to one case.
 - **Record each decision with its premise and its end.** Propose the simplest plan that meets
   the must-have goal within the standing rules first. Record every approved decision or
   exception with the premise it rests on and the condition that ends it. Automation reverts
-  when the end condition is met; a broken premise goes back to the owner. A run that is
+  when the end condition is met; a broken premise goes back to the owner. Premises are re-read against new evidence at every scheduled review, not only when someone asks. *(Receipt: a decision to wait for field data rested on 'no controlled test can answer this'; a same-day simulator sweep could, and nobody re-read the premise until the principal asked.)* A run that is
   evidence for a committed decision is never cut for throughput.
 
 ## When to override

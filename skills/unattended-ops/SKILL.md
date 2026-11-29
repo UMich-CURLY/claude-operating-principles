@@ -203,7 +203,7 @@ GPU-hours.
   (instances, credentials, reservations) before they expire. A status read with expired
   credentials is unknown, not a state: the monitor stamps it unobserved, never stalled or done
   (receipt: two finished runs paged as stalled while the status login was expired). Moving a path or dropping a stage is an interface change,
-  so dry-run the whole pipeline through its last stage. A hold blocks new work but still records
+  so dry-run the whole pipeline through its last stage. A launch dry run constructs everything the first real step constructs (model, optimizer groups, data loader) and runs every check the real launch can refuse on; a stage it skips is certified by nothing. *(Receipt: four arms passed every dry-run guard; the first died after 55 min of start-up on an optimizer-group overlap the dry run never built, and another lost about 2 h to two refusals its dry run never ran.)* A hold blocks new work but still records
   work that finishes. Retry a transient server error a bounded number of times, each time only
   after confirming the failed attempt created nothing. Bind a choice that depends on other jobs'
   outputs (which parent, which input) at the latest moment it is needed, and run every step that

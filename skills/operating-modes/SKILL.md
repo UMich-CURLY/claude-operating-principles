@@ -17,7 +17,7 @@ its state document. Mechanics live in `unattended-ops`; verification in `ground-
    command — runs with step rate and projected finish, queue, watchers, resources, credential
    expiry, last stamps — and its output accompanies every status reply and every dispatch. A
    process state ("running") is never reported as progress.
-   An ETA is computed from the job's own configured length and its measured rate, never from a default
+   An ETA is computed from the job's own configured length and its rate measured over a recent window after start-up, never from a default
    length; when the length cannot be read, the ETA says so. *(Receipt: a status page assumed the
    standard 4,800 steps for a 1,844-step run and projected its end about 21 hours after its actual
    finish; the plan built on that ETA left two nodes idle.)*
@@ -46,7 +46,7 @@ its state document. Mechanics live in `unattended-ops`; verification in `ground-
    checkpoint (decision, verdict, finished study); freshness is enforced by the routine status
    check, which flags drift; superseded logs move verbatim to an archive with a pointer.
    *(Receipt: the state document stopped for 13 days; an already-ablated row was proposed for
-   ablation twice before the owner caught it.)*
+   ablation twice before the owner caught it.)* The state document opens with the goal, the outcomes it needs and the open questions derived backward from them; each question names the run or read that answers it, its ETA and the action each answer triggers, and a run that answers no listed question is not dispatched. Progress is questions answered and capabilities that changed stage (built, proven, in use) with their proof; dispatches and finished jobs are means, never progress. Each review starts from the open questions and does the unblocked part at once; idle capacity is checked against them, not against the prepared queue, and an idle resource names why. *(Receipt: after a week of runs the principal asked what questions the work was answering and the list had to be written from scratch; later a review reported no unblocked work with eight agent slots free while two open questions had no run on them.)*
 6. **Serial tails overlap the long stage.** Labelling, syncing, uploading and warm-ups run inside the
    recording or training window, so the post-stage tail is minutes; the ETA table shows the critical
    path so the principal can see the gaps.
