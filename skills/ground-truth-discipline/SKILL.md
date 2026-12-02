@@ -297,7 +297,11 @@ checked against ground truth.
   reference** (an upstream you track, a fork you replicate, a benchmark you
   compare against): re-pin the reference's current version — fetch and confirm the
   tip/commit — before believing "no drift"; the reference has its own version and
-  your copy may be stale.
+  your copy may be stale. A check that could not evaluate (a pattern matched nothing, a
+  worker died) reports unknown, never OK or zero, and never passes a gate; a summary's
+  zero is reported only once a second record of the run agrees. *(Receipt: a scorer's
+  pattern matched nothing after a rename; two days of zero-failure tables contradicted
+  the runs' own logs.)*
 
 ## Principle 3 — Conditions travel with the claim
 

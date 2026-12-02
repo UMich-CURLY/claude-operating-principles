@@ -28,7 +28,10 @@ discipline, the assistant's included, is load-bearing.
   Each refusal is classed when it is written: an integrity failure halts; any other names its
   default path (proceed with what is valid, stamp what was left out, report after), so a rule the
   principal never set cannot idle a stage. *(Receipt: a labeling refusal on two voided groups, the
-  assistant's own rule, held a fine-tune about 4 h.)*
+  assistant's own rule, held a fine-tune about 4 h.)* After adding a cap or a priority, or
+  inserting an item, read the resulting order and confirm the item the next decision needs goes
+  first. *(Receipt: a lower-priority run holding a lower queue number took the slot the day's
+  deciding run needed.)*
 - **One entry point per action.** Read, record, dispatch, deliver: one script each, and nothing
   else launches, not cron, not an armer, not a session. The script embeds the contract, and the code
   beneath it refuses anyway (defense in depth, because the script is the layer people edit). Make the expensive or irreversible action opt-in: run with no explicit mode, the entry point does nothing or a dry run, so reading or testing it cannot trigger it. *(Receipt: a script was run to inspect it and its default was the real launch.)*
@@ -39,7 +42,7 @@ discipline, the assistant's included, is load-bearing.
   Before a guard switches from warning to refusing, it is run over everything already queued or in
   flight; what it would refuse is fixed or registered first, or the switch stops the work it was meant
   to guard. *(Receipt: a run-name guard switched from warn to enforce refused two queued training
-  dispatches whose tags were not yet registered.)* A new automated actor that changes shared state (a sweeper, an auto-parker, a cleaner) likewise only logs what it would do until one log has been reviewed. *(Receipt: a new queue sweep parked four evaluations the principal had decided to keep, and parked them again three minutes after they were restored.)*
+  dispatches whose tags were not yet registered.)* A new automated actor that changes shared state (a sweeper, an auto-parker, a cleaner) likewise only logs what it would do until one log has been reviewed. *(Receipt: a new queue sweep parked four evaluations the principal had decided to keep, and parked them again three minutes after they were restored.)* After every edit to a guard or to the data it reads, rerun both checks: its known-bad case, and everything queued or in flight. *(Receipt: a one-run exception entered in the wrong column of a rules file disabled that rule for every run overnight.)*
 - **Provenance travels with the artifact, never beside it.** Each run writes one contract line into
   its own stamp and its stored configuration: commit, rig or environment marker, every setting that
   changes what the model sees or how the system moves, and the data members actually consumed.

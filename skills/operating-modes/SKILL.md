@@ -53,11 +53,15 @@ its state document. Mechanics live in `unattended-ops`; verification in `ground-
 7. **Reversible: act and report. Irreversible: one question, a recommendation, a default.**
    Configuration switches, launches inside the agreed plan, watcher restarts — do them and say so,
    with a time to object. Cancelling a run, changing the evaluation standard, deleting data — ask
-   once, recommend, and name what happens if there is no answer. The question goes out at once as
+   once, recommend, and name what happens if there is no answer. Silence never authorizes an action
+   a pre-registered gate refuses. The question goes out at once as
    its own message, through a channel that reaches the principal away from the terminal, never
    inside a routine report. A pending question never parks the parts of the item that do not
    depend on it: do those first, and the question names only what is left. *(Receipt: a ready PR
-   sat a day behind a scope question while its independent fixes went undone.)* Before cutting
+   sat a day behind a scope question while its independent fixes went undone.)* An unrequested
+   proposal is raised once, citing what the record already measured on it; unanswered, it leaves
+   later status reports and returns only when it names new evidence. *(Receipt: two re-tests of
+   settled settings recurred in six status messages until the principal asked why.)* Before cutting
    scope or choosing the simpler option, restate the work's stated purpose in one line and check
    that what remains still meets it; a cut that drops the purpose is a different decision, brought
    to the principal as such. *(Receipt: a PR whose single purpose was all data on one node was

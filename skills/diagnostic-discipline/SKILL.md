@@ -46,7 +46,11 @@ This is the operational form of the Duhem–Quine problem: any result lands on a
 - **For ablations and A/Bs:** change one mechanism at a time, or use a design that makes effects separable, so a measured difference attributes to a single cause. An ablation that moves three things at once produces information you cannot assign. A mechanism includes every input defined in terms of it (its time base, frame or units); swap them together.
 - **To move a working system onto a new base, reproduce first, then prune.** Read the record
   of past arms first: start from the smallest variant already shown to tie, and do not re-test
-  rows earlier arms settled. Port everything it had and show one run that ties; then remove one
+  rows earlier arms settled. A row holds on the base it was settled on: a decision that
+  changes the base, recipe or reference lists every settled setting as kept, dropped or
+  to re-test, and none is carried over or restored unnamed. *(Receipt: four settings
+  from one recipe, restored untested on another, lost 8 of 45 test cases.)* Port
+  everything it had and show one run that ties; then remove one
   piece per run (same seed) and drop a piece only when its removal ties within read noise; run
   the removals on the original base when it is cheaper, so only pieces that matter get ported.
   Adding pieces one at a time to the bare base misses interactions and invites redesigning what

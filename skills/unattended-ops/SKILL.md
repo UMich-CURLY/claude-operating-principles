@@ -149,8 +149,9 @@ GPU-hours.
   start once one trains. *(Receipt: a login expiring at 6:30 AM would have stranded two runs
   waiting for nodes freeing at 6 AM.)*
 - **Cleanup runs on every exit path.** What a job creates for itself (images, temp trees,
-  locks, instances) is released by a trap on exit, not by its success branch; a failed run
-  otherwise leaves its debris for the next run to trip on. *(Receipt: a dispatch that died on
+  locks, instances) is released by a trap on exit, not by its success branch, and nothing
+  else: never a path the job was handed; a failed run otherwise leaves its debris for the next
+  run to trip on. *(Receipt: a dispatch that died on
   a dropped login left its 37 GB image behind; the retry then sat in a disk wait at 20 GB free
   until the image was removed by hand.)* A guard that delays releasing a shared resource counts
   only that resource's own users, and on timeout it releases; it never lets the resource lapse to
@@ -203,7 +204,7 @@ GPU-hours.
   (instances, credentials, reservations) before they expire. A status read with expired
   credentials is unknown, not a state: the monitor stamps it unobserved, never stalled or done
   (receipt: two finished runs paged as stalled while the status login was expired). Moving a path or dropping a stage is an interface change,
-  so dry-run the whole pipeline through its last stage. A launch dry run constructs everything the first real step constructs (model, optimizer groups, data loader) and runs every check the real launch can refuse on; a stage it skips is certified by nothing. *(Receipt: four arms passed every dry-run guard; the first died after 55 min of start-up on an optimizer-group overlap the dry run never built, and another lost about 2 h to two refusals its dry run never ran.)* A hold blocks new work but still records
+  so dry-run the whole pipeline through its last stage. A launch dry run constructs everything the first real step constructs (model, optimizer groups, data loader) and runs every check the real launch can refuse on; a stage it skips is certified by nothing. *(Receipt: four arms passed every dry-run guard; the first died after 55 min of start-up on an optimizer-group overlap the dry run never built, and another lost about 2 h to two refusals its dry run never ran.)* Before anything depends on a test or preflight, run it once as production starts it: scheduler line or entry point, real previous step, the job's own tree. *(Receipt: a queue runner passed 89 hand-started tests; under its scheduler it ran jobs only one at a time.)* A hold blocks new work but still records
   work that finishes. Retry a transient server error a bounded number of times, each time only
   after confirming the failed attempt created nothing. Bind a choice that depends on other jobs'
   outputs (which parent, which input) at the latest moment it is needed, and run every step that
@@ -230,7 +231,10 @@ GPU-hours.
   agent wrote its push request as prose and waited too.)*
 - **Switching off a default downstream step arms its replacement in the same action**,
   confirmed alive. *(Receipt: two training dispatches suppressed their default
-  evaluation follower with nothing replacing it.)*
+  evaluation follower with nothing replacing it.)* An old path is retired, or a limit tied
+  to it lifted, only while its replacement completes real work, never on an accepted
+  submission. *(Receipt: an old path retired during the new one's outage was restored from
+  backups.)*
 - **Silence must be distinguishable from failure.** Every waiter logs a heartbeat
   with a timestamp; a monitor whose healthy output is *nothing* cannot be told
   apart from a dead one. Auth used by long-lived monitors expires — a poller that
