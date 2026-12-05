@@ -31,7 +31,15 @@ discipline, the assistant's included, is load-bearing.
   assistant's own rule, held a fine-tune about 4 h.)* After adding a cap or a priority, or
   inserting an item, read the resulting order and confirm the item the next decision needs goes
   first. *(Receipt: a lower-priority run holding a lower queue number took the slot the day's
-  deciding run needed.)*
+  deciding run needed.)* A workflow gap, or a lesson that recurs, is closed in the loop, not in a
+  note: find the step that still allows or requires the old behavior (a guard, a default, a
+  template, an alert nobody acts on) and make it refuse or act. A refusal keys on content (bytes,
+  ids, a source its writer cannot create), never on a reusable name or a field the same writer
+  filled; when a check gets through, the fix closes the whole class, and the builder tests the
+  class's other members before resubmitting. *(Receipts: a data-format rule recurred because the
+  dispatch guard itself required the old side file; an upload judge failed seven check rounds,
+  each trusting a different thing the writer controlled; two training nodes sat idle ten hours
+  while the idle alarm only reached a status page.)*
 - **One entry point per action.** Read, record, dispatch, deliver: one script each, and nothing
   else launches, not cron, not an armer, not a session. The script embeds the contract, and the code
   beneath it refuses anyway (defense in depth, because the script is the layer people edit). Make the expensive or irreversible action opt-in: run with no explicit mode, the entry point does nothing or a dry run, so reading or testing it cannot trigger it. *(Receipt: a script was run to inspect it and its default was the real launch.)*
