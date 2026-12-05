@@ -63,12 +63,12 @@ GPU-hours.
   (timeout, budget, worker floor) hands the next stage a failure-shaped signal that only the
   artifact can adjudicate; and a policy threshold on a value already saved is recorded and
   carried forward, never aborted. A waiter's own bound is set from the measured duration of
-  what it waits on, plus margin, and re-set when that measurement changes. *(Receipts: a
+  what it waits on, plus margin, at the pool's throughput under the total demand in flight, not the job alone, and re-set when that measurement changes. *(Receipts: a
   labeler sat on a good recording that ended on its own 12 h cap; a share-tolerance abort
   idled a pipeline; a worker floor sized for 24-episode evals killed three healthy 8-episode screens after an hour each; a stale DONE
   and a quoted token each satisfied a waiter; a follow-up waiter bounded at 6 h timed out
   under a gate already measured at 8-10 h, and the night's follow-up review did not start
-  until it was re-armed by hand.)*
+  until it was re-armed by hand; a recording and four reads, each sized alone, asked one pool for about 330 jobs and the reads' waits expired on runs still going.)*
 - **One serial resource, one scheduler.** When several jobs wait on the same serial
   resource, priority is a property of one ordering, not of the waiters: independent
   waiters race, and whichever polls or settles fastest wins regardless of what matters.
@@ -204,7 +204,7 @@ GPU-hours.
   (instances, credentials, reservations) before they expire. A status read with expired
   credentials is unknown, not a state: the monitor stamps it unobserved, never stalled or done
   (receipt: two finished runs paged as stalled while the status login was expired). Moving a path or dropping a stage is an interface change,
-  so dry-run the whole pipeline through its last stage. A launch dry run constructs everything the first real step constructs (model, optimizer groups, data loader) and runs every check the real launch can refuse on; a stage it skips is certified by nothing. *(Receipt: four arms passed every dry-run guard; the first died after 55 min of start-up on an optimizer-group overlap the dry run never built, and another lost about 2 h to two refusals its dry run never ran.)* Before anything depends on a test or preflight, run it once as production starts it: scheduler line or entry point, real previous step, the job's own tree. *(Receipt: a queue runner passed 89 hand-started tests; under its scheduler it ran jobs only one at a time.)* A hold blocks new work but still records
+  so dry-run the whole pipeline through its last stage. A launch dry run constructs everything the first real step constructs (model, optimizer groups, data loader) and runs every check the real launch can refuse on; a stage it skips is certified by nothing. *(Receipt: four arms passed every dry-run guard; the first died after 55 min of start-up on an optimizer-group overlap the dry run never built, and another lost about 2 h to two refusals its dry run never ran.)* Before anything depends on a test or preflight, run it once as production starts it: scheduler line or entry point, real previous step, the job's own tree. *(Receipt: a queue runner passed 89 hand-started tests; under its scheduler it ran jobs only one at a time.)* The same holds for a command in a handoff, a copied script or a workaround: run it where and as it will run, on the live case, judged by the signal it was meant to move. Reordering steps is an interface change: list what each moved step gave those behind it (a wait, a login check, a warm cache) and keep it. *(Receipt: an installer passed its builder's tests on scratch copies that skipped its first line, and the real install gate refused it.)* A hold blocks new work but still records
   work that finishes. Retry a transient server error a bounded number of times, each time only
   after confirming the failed attempt created nothing. Bind a choice that depends on other jobs'
   outputs (which parent, which input) at the latest moment it is needed, and run every step that

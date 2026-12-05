@@ -42,11 +42,11 @@ discipline, the assistant's included, is load-bearing.
   while the idle alarm only reached a status page.)*
 - **One entry point per action.** Read, record, dispatch, deliver: one script each, and nothing
   else launches, not cron, not an armer, not a session. The script embeds the contract, and the code
-  beneath it refuses anyway (defense in depth, because the script is the layer people edit). Make the expensive or irreversible action opt-in: run with no explicit mode, the entry point does nothing or a dry run, so reading or testing it cannot trigger it. *(Receipt: a script was run to inspect it and its default was the real launch.)*
+  beneath it refuses anyway (defense in depth, because the script is the layer people edit). Make the expensive or irreversible action opt-in: run with no explicit mode, the entry point does nothing or a dry run, so reading or testing it cannot trigger it. *(Receipt: a script was run to inspect it and its default was the real launch.)* A test of code with live effects records the live files before and after and fails on any change; code that writes or deletes under a given root refuses an empty, relative or out-of-sandbox root first. *(Receipt: a test's root resolved to the empty string and setup truncated live records.)*
 - **A guard is watched refusing once before it is trusted.** At install, run the case it must
   reject and see the refusal; a guard that has only been seen passing is untested
   (`ground-truth-discipline`, positive case). *(Receipt: a filter guard was inert for a night; the
-  probe that caught it took a minute.)*
+  probe that caught it took a minute.)* Watch it refuse through every entry point that carries the same check, with each earlier condition satisfied so every later one is seen to judge (a guard that returns at its first refusal hides the rest). A case the guard cannot measure counts as refused, never skipped. *(Receipts: weakening a check shared by three launchers in one of them passed the whole suite twice; an upload judge stopped at a missing table row, and adding the row exposed two refusals no row could fix.)*
   Before a guard switches from warning to refusing, it is run over everything already queued or in
   flight; what it would refuse is fixed or registered first, or the switch stops the work it was meant
   to guard. *(Receipt: a run-name guard switched from warn to enforce refused two queued training
@@ -105,7 +105,7 @@ discipline, the assistant's included, is load-bearing.
   retired, not paused. *(Receipt: a loop stopped by a flag file was one cron guard away from
   relaunching a closed round.)* *(Receipt: a census step appended to a running agent's brief was
   never read; a later scope change was applied by stop-and-relaunch two minutes in, before the agent
-  reached its push or smoke.)*
+  reached its push or smoke.)* An automatic restart tells a deliberate stop (a marker the supervisor reads) from a death, and acts only on records young enough to matter. *(Receipts: a liveness check relaunched a job the operator had stopped; a new relaunch rule reached for agents that had ended three days earlier.)*
 - **Two independent routes before anything crosses the team boundary.** A bundle: the harness on
   the delivered files, with every input engaged, plus a diff against the last delivery. A number:
   the stamp plus the tracker's record. A document: generated from the artifact's manifest, then read

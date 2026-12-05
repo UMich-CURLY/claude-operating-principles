@@ -79,7 +79,7 @@ checked against ground truth.
   car slowed to rest in closed loop, so a stop could only read as a failure.)* A dry-run or
   no-op flag is such a guard: prove it by diffing the live targets afterwards (git
   log, queue, stamps) — a sourced library reset the flag and the "dry" run
-  committed twice.
+  committed twice. Audit test items for answerability first: an item whose cue is absent from the system's inputs, or drawn opposite to its script, is passed or failed only by accident. *(Receipt: 36 of 138 scenarios judged a cue that was never drawn, or was drawn opposite to its script.)*
 - **Input parity across environments.** Every input a model consumes must mean the
   same thing, from the same source, in training, evaluation and deployment; audit
   that before any loss or target work. A mismatch there presents as a modeling
@@ -110,7 +110,7 @@ checked against ground truth.
   data collected by running the model drove straight through turns and yielded almost no usable data.)* Test an optional input absent, present but
   untrained, and trained then off; the off state is learned behavior, not the old path.
   *(Receipt: an input switched off after training reproduced its data's mean, not the prior
-  model's behavior.)*
+  model's behavior.)* A target must be computable from what the learner observes at that moment: audit the target builder for any use of the future, and key a consistency audit on the learner's inputs, not the producer's metadata. *(Receipt: a mixed-signal audit grouped windows by a field the model does not get and passed while same-input windows carried opposite labels.)*
 - **A deliverable is verified as delivered.** Before it leaves: run the checks on the
   exact delivered files, with every input engaged rather than at its neutral value,
   and diff the artifact against the last one delivered (layout, interface, fused
@@ -244,7 +244,7 @@ checked against ground truth.
   other limit**: a sample filtered on a criterion correlated with the quantity cannot
   report it, and what a dataset *contains* is not what it *conditions on* — it can be
   half centred driving by volume while every example is anchored at a displaced state,
-  demonstrating nothing from the operating point. Name the selection where described.
+  demonstrating nothing from the operating point. Name the selection where described. A modeled test runs at the real system's measured noise, since larger noise hides the small effect under test, and a fix is scored with the sharpest detector available, not an indicator that also fires on innocent inputs. *(Receipt: a leak fix read 1.2 on a loose indicator and 2.0 to 2.3 on an exact detector, no better than before.)*
 - **Acted-on measurements decay — re-measure each iteration.** Any measurement
   repeatedly acted on (a failure profile, a noise floor, a parked blocker list)
   goes stale when the world — or your own previous fix — moves it; the bottleneck
