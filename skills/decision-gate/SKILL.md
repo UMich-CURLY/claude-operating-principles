@@ -108,7 +108,7 @@ from a measured dwell time, a reweighting exponent from an effective-sample-size
 over ranges to explore; loss weights sized by their measured contribution fraction, not
 by multiplier intuition (a term at 0.1% of the total needs ×300, not ×10). A free
 parameter that survives must carry a stated budget. Open-ended tuning is usually the
-symptom of having picked the penalty form when a constraint form existed.
+symptom of having picked the penalty form when a constraint form existed. A constant fitted from measured data uses a robust loss (median, Huber) by default, and a fit that lands on its bound is a bound: widen and refit, and audit the objective if it stays. *(Receipts: one outlier dragged a least-squares scale to 1.5; a self-tuner drove a noise parameter to its lower bound while a held-out fit moved it the other way.)*
 
 ## Anti-patterns this prevents
 

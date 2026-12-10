@@ -91,7 +91,7 @@ This is the operational form of the Duhem–Quine problem: any result lands on a
   variants may be a ceiling or floor, not robustness: confirm the metric still separates systems known to
   differ. *(Receipt: on a new simulated vehicle, two seeds that had differed by 13 points and a third model
   all scored the same low value, while a genuinely different model scored far higher: the three sat at the
-  metric's floor.)* *Position*: measure
+  metric's floor.)* *Bracket*: a results table carries the incumbent run through its own entry point and a ceiling built through the same stage as the candidates; a candidate above its ceiling halts the comparison until the ceiling is checked. A swapped component has every constant tuned under the old one re-tuned before comparison. *(Receipts: a ceiling that skipped an integrator delay ruled out the cause it was; an integrator change lost until a constant tuned for the old one was re-tuned.)* *Position*: measure
   what the baseline imitates against the same reference you grade against; it may sit
   off its own training distribution, and that gap gets charged to your intervention.
   *Two-sided*: an intervention aimed at a rare event competes with the common one, so
@@ -137,7 +137,7 @@ This is the operational form of the Duhem–Quine problem: any result lands on a
   model-order criterion at Spearman 0.75 against the old suite's 0.99, but the order had been written
   from the old suite's pass counts; on the one independent reference, the car, the two suites ranked the
   same.)*
-  *Units*: count independent units (scenarios, subjects, time blocks), not rows or the replicates inside them; repeats a subject passes all or none of together are one unit. Intervals are clustered by that unit, power comes from adding units rather than replicates, and the decision rule names its unit before the run. *(Receipt: an 87-episode suite was 15 scenarios; seeds moved a model's score 0.4 cm within a scenario against 6.5 cm between scenarios, so per-episode intervals overstated the precision and more seeds bought nothing.)* *Scorer*:
+  *Units*: count independent units (scenarios, subjects, time blocks), not rows or the replicates inside them; repeats a subject passes all or none of together are one unit. Intervals are clustered by that unit, power comes from adding units rather than replicates, and the decision rule names its unit before the run. Below about ten units, test by exact sign-flip or permutation over units and say how many moved each way. *(Receipt: a gain over 7 runs read p 0.03 by t-test and 0.25 by exact sign-flip, one run carrying it.)* *(Receipt: an 87-episode suite was 15 scenarios; seeds moved a model's score 0.4 cm within a scenario against 6.5 cm between scenarios, so per-episode intervals overstated the precision and more seeds bought nothing.)* *Scorer*:
   reproduce the evaluator exactly, then report each gap beside the same gap with the
   evaluator's known weak spots removed (edge samples, warm-up, such cells); when the
   evaluator is corrected, re-score every standing decision it supported and report each as
@@ -182,7 +182,7 @@ This is the operational form of the Duhem–Quine problem: any result lands on a
   only the split by bend sign showed.)*
 - **Prove what reached the model before explaining a result.** Count the data actually
   seen (distinct, not drawn), trace the inputs into frozen parts (frozen weights are not
-  frozen outputs), and confirm the random stream when a change claims equivalence.
+  frozen outputs), and confirm the random stream and floating-point settings (thread count, math backend) when a change claims equivalence. *(Receipt: an unchecked third build differed in 744 output windows.)*
   *(Receipt: runs believed to train on thousands of hours saw ~90 h distinct.)* That includes
   the target: check the quantity the loss fits after every encode, decode and augmentation, not
   the label as written; a correct label can become a biased target. *(Receipt: labels centered on
@@ -196,7 +196,7 @@ This is the operational form of the Duhem–Quine problem: any result lands on a
 - **A root cause names the mechanism at the resolution of the fix.** Name it at file and
   function level, quantify each candidate's share, and confirm it two ways
   (ground-truth-discipline, Principle 4). "Training" or "the data" is a category, not a
-  cause.
+  cause. A cause is defined independently of the failure it explains, and a fitted constant is not named as a physical quantity until that quantity is measured. *(Receipt: '80% of failures are drift' was withdrawn when its largest cause proved to be defined from the error itself.)*
 - **Record a model's internal decisions next to its outcomes.** An evaluation of a model
   with internal decisions (modes, selections, gates) logs those decisions per tick beside
   the outcome metrics, so a failure can be attributed without another run. *(Receipt: a

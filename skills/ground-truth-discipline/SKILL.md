@@ -90,11 +90,11 @@ checked against ground truth.
   Two functions can be exact inverses and both disagree with the data's convention. An
   output means what its name says for any consumer. *(Receipt: a pose-to-control encoder,
   the exact inverse of its decoder, returned curved paths up to 0.39 m inside; a fix tuned
-  to one source's heading convention pushed another 0.19 m outside.)*
+  to one source's heading convention pushed another 0.19 m outside.)* A ground truth and the estimate scored against it share units, reference point, coordinate frame and clock, each confirmed from its source's metadata; a time offset is measured from the content, never assumed. *(Receipt: a ground truth recorded 1.18 m from the point being scored reversed which method led.)*
   A feature built offline from logged data can leak the target through whether it is present or what
   shape it has, not only through its values; removing the leaky value moves the leak into its absence.
   Check what the deployed source would provide at the same moment. *(Receipt: a feature that was shorter
-  or missing exactly when the outcome was "stays still" encoded the label.)*
+  or missing exactly when the outcome was "stays still" encoded the label.)* Test for leakage by construction: after setup, replace the ground truth and everything outside the scored window with junk; the estimates must not change. A unit is held out only if no choice that built the candidate (a fitted constant, a grid, a generating input) saw it, checked by content, not by name. *(Receipt: a lag fitted on history before the scored window carried 10 points of a 38% headline.)*
 - **A label must depend on what it is meant to teach.** For each target quantity, name its
   source: derived from the expert, or copied from the learner's own rollout. A copied quantity
   turns the learner's error, or its training noise, into its target *(receipt: dropout in a
@@ -177,7 +177,7 @@ checked against ground truth.
   construction* is evidence about the reader. Read thresholds from the artifact — a
   hardcoded bound stops measuring what it names once the system is reconfigured.
 - **Grade with the grader's own operator.** A pass or fail you report or predict comes
-  from the grader's code, window, aggregation, quantile and thresholds. An in-house metric
+  from the grader's code, window, aggregation, quantile and thresholds. Score an error as its consumer sees it: an error the consumer removes (a constant offset under relative coordinates) ranks nothing. *(Receipt: a benchmark ranked methods by a per-run offset that the consuming model's relative-coordinate window cancels.)* An in-house metric
   set on the grader's scenarios can pass what the grader fails, and a proxy built from
   per-sample statistics can rank candidates backwards; calibrate any proxy on measured
   verdicts (leave-one-out error) before it ranks anything. Before a requirement becomes a
@@ -188,7 +188,7 @@ checked against ground truth.
   targets ranked three models backwards against the gate's 0.5 s boxcar; an in-house
   reach-time rule, unmeetable under a disputed jerk line that had been made a hard label
   bound, nearly raised the label's acceleration, and the student trained under that bound
-  took 15 s for 8 to 15 m/s.)*
+  took 15 s for 8 to 15 m/s.)* Before a bar decides, replay it on the reference itself, on noise of the reference's measured size and on past candidates; a bar the reference fails is reported as the finding, not applied to candidates. A figure computed from thresholded labels is quoted as a range over the threshold moved one step each way. *(Receipts: an unsmoothed jerk (third-derivative) bar failed 100% of samples on 1 cm of position noise; a 9/9 agreement fell to 6/9 with its cutoff moved by one step.)*
 - **Inspect at the producing layer; completion signals lie.** Answer "what does X
   contain / expose / do" from the artifact at its own layer: the producer that
   writes a structure, never its consumers (a consumer-side grep is a lower bound
@@ -197,7 +197,7 @@ checked against ground truth.
   survives into the output); the built image's contents, not the build's exit
   code; the rendered pixels, not the linter. Existence is not integrity: gate
   transfers on checksums, joins on an emitted coverage count (resolved/total),
-  and claimed capabilities by introspecting the artifact itself. Before writing an instrument, check whether an existing artifact already carries the quantity as a
+  and claimed capabilities by introspecting the artifact itself. Before writing an instrument or choosing a method's inputs, check whether an existing artifact already carries the quantity as a
   column — twice in one day a two-hour analysis was a two-minute query.
 - **To claim something was never done, enumerate — do not search.** A keyword grep
   cannot prove absence when the keyword is optional: "the full benchmark has never

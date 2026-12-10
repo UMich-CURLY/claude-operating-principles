@@ -25,7 +25,7 @@ were waiting on lost inside a status.
   that was not republished; the owner looked for it in chat and on the page and found neither.)*
 - **In a document, each section opens with its claim and receipt; detail goes below.** Set up a
   comparison so the conclusion follows with no effort, then state it in one sentence. One figure
-  per load-bearing claim; a table that carries a claim gets reading instructions. Lead
+  per load-bearing claim; a table that carries a claim gets reading instructions, so the reader can say what every row and column is and how it was made; a drawn figure is labeled schematic. *(Receipts: a results table took five questions from its reader to decode; a drawn signal figure was taken for a recording.)* Lead
   comparisons with what the reader can see (side-by-side examples), tables after.
 
 ## Words

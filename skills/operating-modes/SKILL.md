@@ -47,9 +47,9 @@ its state document. Mechanics live in `unattended-ops`; verification in `ground-
    check, which flags drift; superseded logs move verbatim to an archive with a pointer.
    *(Receipt: the state document stopped for 13 days; an already-ablated row was proposed for
    ablation twice before the owner caught it.)* The state document opens with the goal, the outcomes it needs and the open questions derived backward from them; each question names the run or read that answers it, its ETA and the action each answer triggers, and a run that answers no listed question is not dispatched. Progress is questions answered and capabilities that changed stage (built, proven, in use) with their proof; dispatches and finished jobs are means, never progress. Each review starts from the open questions and does the unblocked part at once; idle capacity is checked against them, not against the prepared queue, and an idle resource names why. *(Receipt: after a week of runs the principal asked what questions the work was answering and the list had to be written from scratch; later a review reported no unblocked work with eight agent slots free while two open questions had no run on them.)*
-6. **Serial tails overlap the long stage.** Labelling, syncing, uploading and warm-ups run inside the
+6. **Serial tails overlap the long stage.** Labelling, syncing, uploading, warm-ups and the next unit's build, checks and approval run inside the
    recording or training window, so the post-stage tail is minutes; the ETA table shows the critical
-   path so the principal can see the gaps.
+   path so the principal can see the gaps. *(Receipt: two compute nodes idled 42 of 95 h on build-check-fix chains run after each node freed.)*
 7. **Reversible: act and report. Irreversible: one question, a recommendation, a default.**
    Configuration switches, launches inside the agreed plan, watcher restarts — do them and say so,
    with a time to object. Cancelling a run, changing the evaluation standard, deleting data — ask

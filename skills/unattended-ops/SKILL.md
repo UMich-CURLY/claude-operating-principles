@@ -123,7 +123,7 @@ GPU-hours.
 - **Never edit a file a running shell is executing.** Bash reads scripts lazily by
   byte offset; a mid-run edit shifts what the loop reads next and corrupts
   execution while the process still reports alive. Copy to a new name, kill by
-  PID (not by pattern — your kill command's own argv can match), relaunch.
+  PID (not by pattern — your kill command's own argv can match), relaunch. An install replaces only what it declares: it checks that the copy's base is the live file's current version (or installs by diff) and keeps mode and owner. *(Receipt: an install copied a patch's 644 mode and every scheduled job failed 'Permission denied' for five hours.)*
 - **A synced or mounted tree is a live deploy.** Where a sync daemon, bind mount, or
   hot-reload watcher connects your working copy to a running system, every save
   ships — not only into the script currently executing (above) but into any module a
@@ -153,11 +153,11 @@ GPU-hours.
   else: never a path the job was handed; a failed run otherwise leaves its debris for the next
   run to trip on. *(Receipt: a dispatch that died on
   a dropped login left its 37 GB image behind; the retry then sat in a disk wait at 20 GB free
-  until the image was removed by hand.)* A guard that delays releasing a shared resource counts
+  until the image was removed by hand.)* A job whose exit trap cancels remote work starts detached, never under a caller's timeout. *(Receipt: a timeout around a launcher fired its trap and cancelled the remote run 4 min in.)* A guard that delays releasing a shared resource counts
   only that resource's own users, and on timeout it releases; it never lets the resource lapse to
   its expiry while others queue for it. *(Receipt: an idle pool of shared simulator instances
   stayed held because a job on another pool counted as in use, until a two-hour expiry, while two
-  colleagues' requests queued.)*
+  colleagues' requests queued.)* Capacity a cleanup frees counts only on the reading of the check that enforces the limit, and another owner's resource is freed only through its release path, never by age. *(Receipts: deleting 27 GB of hard-linked checkpoints freed nothing on the checked volume; removing old cache leases corrupted three builds.)*
 - **Each queued item runs in its own environment.** A runner that loads item settings into one
   long-lived shell carries every item's settings into the next; start each item in a fresh process so it
   gets exactly the settings it names. *(Receipt: one item's guard override stayed set for every later
@@ -204,9 +204,9 @@ GPU-hours.
   (instances, credentials, reservations) before they expire. A status read with expired
   credentials is unknown, not a state: the monitor stamps it unobserved, never stalled or done
   (receipt: two finished runs paged as stalled while the status login was expired). Moving a path or dropping a stage is an interface change,
-  so dry-run the whole pipeline through its last stage. A launch dry run constructs everything the first real step constructs (model, optimizer groups, data loader) and runs every check the real launch can refuse on; a stage it skips is certified by nothing. *(Receipt: four arms passed every dry-run guard; the first died after 55 min of start-up on an optimizer-group overlap the dry run never built, and another lost about 2 h to two refusals its dry run never ran.)* Before anything depends on a test or preflight, run it once as production starts it: scheduler line or entry point, real previous step, the job's own tree. *(Receipt: a queue runner passed 89 hand-started tests; under its scheduler it ran jobs only one at a time.)* The same holds for a command in a handoff, a copied script or a workaround: run it where and as it will run, on the live case, judged by the signal it was meant to move. Reordering steps is an interface change: list what each moved step gave those behind it (a wait, a login check, a warm cache) and keep it. *(Receipt: an installer passed its builder's tests on scratch copies that skipped its first line, and the real install gate refused it.)* A hold blocks new work but still records
+  so dry-run the whole pipeline through its last stage. A launch dry run constructs everything the first real step constructs (model, optimizer groups, data loader) and runs every check the real launch can refuse on; a stage it skips, or a kind of record its inputs lack, is certified by nothing. *(Receipt: a pipeline rehearsed byte for byte on past inputs crashed on 29 of 60 of a kind they lacked.)* *(Receipt: four arms passed every dry-run guard; the first died after 55 min of start-up on an optimizer-group overlap the dry run never built, and another lost about 2 h to two refusals its dry run never ran.)* Before anything depends on a test or preflight, run it once as production starts it: scheduler line or entry point, real previous step, the job's own tree. *(Receipt: a queue runner passed 89 hand-started tests; under its scheduler it ran jobs only one at a time.)* The same holds for a command in a handoff, a copied script or a workaround: run it where and as it will run, on the live case, judged by the signal it was meant to move. Reordering steps is an interface change: list what each moved step gave those behind it (a wait, a login check, a warm cache) and keep it. *(Receipt: an installer passed its builder's tests on scratch copies that skipped its first line, and the real install gate refused it.)* A hold blocks new work but still records
   work that finishes. Retry a transient server error a bounded number of times, each time only
-  after confirming the failed attempt created nothing. Bind a choice that depends on other jobs'
+  after confirming the failed attempt created nothing; a permanent error fails at once, since in a collective job one worker's retries hold the rest at the barrier. *(Receipt: two 8-GPU runs hung over two hours retrying missing objects.)* Bind a choice that depends on other jobs'
   outputs (which parent, which input) at the latest moment it is needed, and run every step that
   does not depend on it before then. *Watchers die with their session*: a scheduled check that
   lives in the assistant's session (cron, monitor) is lost when the context resets; after any
