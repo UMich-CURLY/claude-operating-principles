@@ -28,7 +28,7 @@ discipline, the assistant's included, is load-bearing.
   Each refusal is classed when it is written: an integrity failure halts; any other names its
   default path (proceed with what is valid, stamp what was left out, report after), so a rule the
   principal never set cannot idle a stage. *(Receipt: a labeling refusal on two voided groups, the
-  assistant's own rule, held a fine-tune about 4 h.)* After adding a cap or a priority, or
+  assistant's own rule, held a fine-tune about 4 h.)* A standing approval is recorded where and as the gate reads it (scope, end condition); one the gate cannot match costs a decision per run. *(Receipt: a standing go that named no tag cost about 220 per-run decisions in ten days.)* After adding a cap or a priority, or
   inserting an item, read the resulting order and confirm the item the next decision needs goes
   first. *(Receipt: a lower-priority run holding a lower queue number took the slot the day's
   deciding run needed.)* A workflow gap, or a lesson that recurs, is closed in the loop, not in a

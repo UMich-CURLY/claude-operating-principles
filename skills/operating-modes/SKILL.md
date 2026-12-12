@@ -40,7 +40,7 @@ its state document. Mechanics live in `unattended-ops`; verification in `ground-
 5. **The full picture lives in one scoreboard.** Rounds x candidates x per-cell results, updated on
    every read by the loop itself, at the top of the state document; chat carries the pointer and the
    delta, never the only copy. A multi-PR goal has one list with a stated end condition, and every
-   PR maps to a row; a PR that bundles, splits or adds work updates the list in the same step.
+   PR maps to a row; a PR that bundles, splits or adds work updates the list in the same step. Each request from the principal, and each finished review, build or deliverable, stays a row with its owner and next step until it is delivered, launched or dropped; within the hour a finished item is launched, delivered, asked of the principal or parked with its reason, handoffs carry the open rows, and a row without a next step is flagged. *(Receipt: a requested page fell out of two handoffs, and a reviewed deck sat 15 h unpublished.)*
    *(Receipt: an 18-item roadmap went stale for three days while PRs grew off it, and an audit
    re-found the stale items as a 'new' gap list.)* The canonical state document is updated at every
    checkpoint (decision, verdict, finished study); freshness is enforced by the routine status

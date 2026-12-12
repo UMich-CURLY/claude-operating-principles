@@ -93,15 +93,15 @@ GPU-hours.
   held, recording nothing and blocking the next round's recording.)*
 - **Size an unattended job against the limit that binds and everything armed beside it.**
   The binding limit is the enforced quota (a per-user or per-group cap), not the machine's
-  visible total, and the load is everything else armed on the machine, not an idle box.
+  visible total, and the load is everything else armed on the machine, not an idle box; the job's own load is its peak working set, not its input total.
   *(Receipts: the same relabel shards were killed for memory twice, once at a 184 GiB
   group quota while the machine showed 499 GB free; two builds each sized for an idle box
   overlapped.)*
-  The limit is checked by the code that runs the job, at the moment it runs: a queued job
+  The limit is checked by the code that runs the job, at the moment it runs, on the volume the writes land on: a queued job
   re-checks free space, quotas and every limit the far end enforces (lengths, sizes) before
   its expensive step; a check made at queue time goes stale. *(Receipts: a build queued at
   36 GB free started at 31 GB and ran out of disk; a 502-character run description was
-  rejected after the image was built and pushed.)*
+  rejected after the image was built and pushed; a download guard read the parent mount while it filled the volume below.)*
   Count what already holds the capped resource from the system that enforces the cap, not from
   the launcher's own list, which misses jobs started any other way. *(Receipt: a node queue's
   running list was empty while two directly launched runs held both nodes of a two-node cap.)*
@@ -148,7 +148,7 @@ GPU-hours.
   capacity and hedge with a duplicate on the planned capacity; cancel the copy that did not
   start once one trains. *(Receipt: a login expiring at 6:30 AM would have stranded two runs
   waiting for nodes freeing at 6 AM.)*
-- **Cleanup runs on every exit path.** What a job creates for itself (images, temp trees,
+- **Cleanup runs on every exit path.** A test suite fails when scratch it created survives the run. *(Receipt: leaked test sandboxes pushed a system disk under its floor twice.)* What a job creates for itself (images, temp trees,
   locks, instances) is released by a trap on exit, not by its success branch, and nothing
   else: never a path the job was handed; a failed run otherwise leaves its debris for the next
   run to trip on. *(Receipt: a dispatch that died on
