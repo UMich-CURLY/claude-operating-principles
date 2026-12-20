@@ -123,7 +123,7 @@ GPU-hours.
 - **Never edit a file a running shell is executing.** Bash reads scripts lazily by
   byte offset; a mid-run edit shifts what the loop reads next and corrupts
   execution while the process still reports alive. Copy to a new name, kill by
-  PID (not by pattern — your kill command's own argv can match), relaunch. An install replaces only what it declares: it checks that the copy's base is the live file's current version (or installs by diff) and keeps mode and owner. *(Receipt: an install copied a patch's 644 mode and every scheduled job failed 'Permission denied' for five hours.)*
+  PID (not by pattern — your kill command's own argv can match), relaunch. An install replaces only what it declares: it checks that the copy's base is the live file's current version (or installs by diff) and keeps mode and owner, and is committed in the same step: a live edit left uncommitted is lost on the next checkout or swept into the next commit of that file. *(Receipt: an install copied a patch's 644 mode and every scheduled job failed 'Permission denied' for five hours.)*
 - **A synced or mounted tree is a live deploy.** Where a sync daemon, bind mount, or
   hot-reload watcher connects your working copy to a running system, every save
   ships — not only into the script currently executing (above) but into any module a
@@ -187,7 +187,7 @@ GPU-hours.
   work runs, or 'alive' after it died. Have the worker write its own pid, or check by its
   stamped outcome. *(Receipt: a read probe's recorded pid was the launch shell; it read DEAD
   while the probe had queued its reads normally.)* A recorded PID proves nothing alone: PIDs are
-  reused, so liveness also checks the command line. *(Receipt: a check reported a finished agent
+  reused, so liveness also checks the process start time recorded at launch, since a rerun of the same command can hold the old PID, and a waiter on the worker's outcome also fires when that check finds the worker gone with no outcome (a waiter on success lines alone missed a worker's death for 44 minutes). *(Receipt: a check reported a finished agent
   alive because its old PID belonged to another process.)*
 - **Incidental machinery must not be able to destroy the run's product.** A long
   unattended job exists to produce one artifact; anything optional around it —
@@ -206,7 +206,7 @@ GPU-hours.
   (receipt: two finished runs paged as stalled while the status login was expired). Moving a path or dropping a stage is an interface change,
   so dry-run the whole pipeline through its last stage. A launch dry run constructs everything the first real step constructs (model, optimizer groups, data loader) and runs every check the real launch can refuse on; a stage it skips, or a kind of record its inputs lack, is certified by nothing. *(Receipt: a pipeline rehearsed byte for byte on past inputs crashed on 29 of 60 of a kind they lacked.)* *(Receipt: four arms passed every dry-run guard; the first died after 55 min of start-up on an optimizer-group overlap the dry run never built, and another lost about 2 h to two refusals its dry run never ran.)* Before anything depends on a test or preflight, run it once as production starts it: scheduler line or entry point, real previous step, the job's own tree. *(Receipt: a queue runner passed 89 hand-started tests; under its scheduler it ran jobs only one at a time.)* The same holds for a command in a handoff, a copied script or a workaround: run it where and as it will run, on the live case, judged by the signal it was meant to move. Reordering steps is an interface change: list what each moved step gave those behind it (a wait, a login check, a warm cache) and keep it. *(Receipt: an installer passed its builder's tests on scratch copies that skipped its first line, and the real install gate refused it.)* A hold blocks new work but still records
   work that finishes. Retry a transient server error a bounded number of times, each time only
-  after confirming the failed attempt created nothing; a permanent error fails at once, since in a collective job one worker's retries hold the rest at the barrier. *(Receipt: two 8-GPU runs hung over two hours retrying missing objects.)* Bind a choice that depends on other jobs'
+  after confirming the failed attempt created nothing; a permanent error fails at once, since in a collective job one worker's retries hold the rest at the barrier. *(Receipt: two 8-GPU runs hung over two hours retrying missing objects.)* A guard or plan credits only what the record shows: a budget or no-duplicate rule counts only attempts that got far enough to create or consume something, so one refused before that point is a wait. *(Receipt: two reads refused in their first minute, before they ran, used up a two-read budget, and each needed the principal to lift it.)* Bind a choice that depends on other jobs'
   outputs (which parent, which input) at the latest moment it is needed, and run every step that
   does not depend on it before then. *Watchers die with their session*: a scheduled check that
   lives in the assistant's session (cron, monitor) is lost when the context resets; after any

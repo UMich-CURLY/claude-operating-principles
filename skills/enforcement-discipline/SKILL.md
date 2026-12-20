@@ -42,7 +42,7 @@ discipline, the assistant's included, is load-bearing.
   while the idle alarm only reached a status page.)*
 - **One entry point per action.** Read, record, dispatch, deliver: one script each, and nothing
   else launches, not cron, not an armer, not a session. The script embeds the contract, and the code
-  beneath it refuses anyway (defense in depth, because the script is the layer people edit). Make the expensive or irreversible action opt-in: run with no explicit mode, the entry point does nothing or a dry run, so reading or testing it cannot trigger it. *(Receipt: a script was run to inspect it and its default was the real launch.)* A test of code with live effects records the live files before and after and fails on any change; code that writes or deletes under a given root refuses an empty, relative or out-of-sandbox root first. *(Receipt: a test's root resolved to the empty string and setup truncated live records.)*
+  beneath it refuses anyway (defense in depth, because the script is the layer people edit). Make the expensive or irreversible action opt-in: run with no explicit mode, the entry point does nothing or a dry run, so reading or testing it cannot trigger it. *(Receipt: a script was run to inspect it and its default was the real launch.)* A test of code with live effects records the live files before and after and fails on any change; code that writes or deletes under a given root refuses an empty, relative or out-of-sandbox root first; and a standing test (a suite, a pre-commit check) takes its cases and expected values only from its own fixtures, apart from that before-and-after check and a guard's sweep of work in flight, never from live records that grow under it. *(Receipts: a test's root resolved to the empty string and setup truncated live records; a pre-commit test assumed an id was unused until the live ledger reached it, then refused every commit to the code it guarded.)*
 - **A guard is watched refusing once before it is trusted.** At install, run the case it must
   reject and see the refusal; a guard that has only been seen passing is untested
   (`ground-truth-discipline`, positive case). *(Receipt: a filter guard was inert for a night; the
@@ -91,7 +91,7 @@ discipline, the assistant's included, is load-bearing.
   apply step is conditional on that check's exit status in the same command; a result printed and
   not consumed gates nothing. *(Receipt: a helper's failing test scrolled past while the install
   ran anyway.)* An agent that needs an approval-gated command to finish hangs instead; write the
-  brief so it never needs one. A brief states the goal and its acceptance test, not a mechanism to
+  brief so it never needs one, and route each gated step, in a brief or a handoff, to whoever holds that gate now, never to a queue for someone away while a present actor holds it; the operator who clears a stopped worker's precondition, or applies the agent output that clears it, restarts that worker in the same step. *(Receipt: about thirty gated acts, some needed by three ready runs, waited overnight for an absent principal while a session that held the gate was live, and a verifier stopped on a missing push stayed stopped after the push.)* A brief states the goal and its acceptance test, not a mechanism to
   keep: a 'keep X' line makes the agent and its reviewers defend X instead of testing it.
   *(Receipt: a rework brief said 'keep that correction'; the agent built on a sampler whose weights
   changed meaning with node count, and its reviewer flagged the right fix as blocking because it
@@ -117,7 +117,7 @@ discipline, the assistant's included, is load-bearing.
 - **Sessions have bookends.** Start: merge the canonical branch, run the status command, read the
   ledger's resume section. End, and at every re-plan: a cold-restart card in the ledger that a fresh
   session, on any machine or account, can act on without this session's context. The enforcement
-  above lives in the repository, the box and the ledger, none of which depend on the session.
+  above lives in the repository, the box and the ledger, none of which depend on the session. Between bookends, an actor reads every record a line's decisions land in (its owner's latest status, the decision log, each channel the principal answers through) before acting on that line or asking about it, and asks again only with evidence the answer did not weigh or to pin down what the answer refers to. *(Receipt: two sessions recorded competing fixes for one blocker a minute apart, each unaware of the other's.)*
 
 ## When to invoke
 
