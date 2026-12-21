@@ -148,7 +148,7 @@ you may be overfitting the decision to one case.
 
 ## When to override
 
-If the user explicitly asks for the big action without a gate, document the gate they're choosing to skip in one sentence and proceed. This is honest and avoids re-litigating.
+If the user explicitly asks for the big action without a gate, document the gate they're choosing to skip in one sentence and proceed. This is honest and avoids re-litigating. When the user waives a check that ran and failed, first read from the check's own counts which predicate failed and name that predicate in the waiver; a waiver that cites a cause the check does not test hides the real failure. *(Receipt: a label check waived as 'the event it tests never occurs here' had failed on 24 labels that broke its rule outright.)*
 
 ## Notes
 

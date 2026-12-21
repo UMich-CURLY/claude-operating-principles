@@ -182,7 +182,7 @@ This is the operational form of the Duhem–Quine problem: any result lands on a
   only the split by bend sign showed.)*
 - **Prove what reached the model before explaining a result.** Count the data actually
   seen (distinct, not drawn), trace the inputs into frozen parts (frozen weights are not
-  frozen outputs), and confirm the random stream and floating-point settings (thread count, math backend) when a change claims equivalence. *(Receipt: an unchecked third build differed in 744 output windows.)*
+  frozen outputs), and confirm the random stream and floating-point settings (thread count, math backend) when a change claims equivalence. Test purported twins on identical inputs and random streams; investigate failed parity before widening the noise floor. *(Receipt: an unchecked third build differed in 744 output windows.)*
   *(Receipt: runs believed to train on thousands of hours saw ~90 h distinct.)* That includes
   the target: check the quantity the loss fits after every encode, decode and augmentation, not
   the label as written; a correct label can become a biased target. *(Receipt: labels centered on

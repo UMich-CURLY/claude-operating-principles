@@ -79,6 +79,8 @@ GPU-hours.
   *(Receipts: a lower-priority job with a 180 s settle beat a higher-priority one with a
   330 s window after it had waited four hours; a queued job cancelled ten minutes before
   its replacement could be submitted let another team's job take the reserved node.)*
+  List all eligible, proven-equivalent pools; at dispatch the scheduler picks one with
+  verified capacity.
   Before asking for more of a scarce resource, split each job's time into waiting and running:
   capacity already held but idle is cheaper to put to work than new capacity is to buy. *(Receipt: each
   evaluation ran 16 min and waited 45 for a slot while its instances sat held and idle; a scheduling rule
@@ -123,7 +125,7 @@ GPU-hours.
 - **Never edit a file a running shell is executing.** Bash reads scripts lazily by
   byte offset; a mid-run edit shifts what the loop reads next and corrupts
   execution while the process still reports alive. Copy to a new name, kill by
-  PID (not by pattern — your kill command's own argv can match), relaunch. An install replaces only what it declares: it checks that the copy's base is the live file's current version (or installs by diff) and keeps mode and owner, and is committed in the same step: a live edit left uncommitted is lost on the next checkout or swept into the next commit of that file. *(Receipt: an install copied a patch's 644 mode and every scheduled job failed 'Permission denied' for five hours.)*
+  PID (not by pattern — your kill command's own argv can match), relaunch. Interlock launches and edits: publish the running version before execution; all writers refuse edits until exit. An install replaces only what it declares: it checks that the copy's base is the live file's current version (or installs by diff) and keeps mode and owner, and is committed in the same step: a live edit left uncommitted is lost on the next checkout or swept into the next commit of that file. *(Receipt: an install copied a patch's 644 mode and every scheduled job failed 'Permission denied' for five hours.)*
 - **A synced or mounted tree is a live deploy.** Where a sync daemon, bind mount, or
   hot-reload watcher connects your working copy to a running system, every save
   ships — not only into the script currently executing (above) but into any module a
@@ -147,7 +149,9 @@ GPU-hours.
   strand it. When a lease will expire before the planned capacity frees, launch now on other
   capacity and hedge with a duplicate on the planned capacity; cancel the copy that did not
   start once one trains. *(Receipt: a login expiring at 6:30 AM would have stranded two runs
-  waiting for nodes freeing at 6 AM.)*
+  waiting for nodes freeing at 6 AM.)* Read back mandatory stops on the resource
+  immediately. If ineffective, verify an authorized fallback enforcing the same bound before
+  proceeding.
 - **Cleanup runs on every exit path.** A test suite fails when scratch it created survives the run. *(Receipt: leaked test sandboxes pushed a system disk under its floor twice.)* What a job creates for itself (images, temp trees,
   locks, instances) is released by a trap on exit, not by its success branch, and nothing
   else: never a path the job was handed; a failed run otherwise leaves its debris for the next

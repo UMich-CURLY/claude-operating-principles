@@ -83,7 +83,10 @@ its state document. Mechanics live in `unattended-ops`; verification in `ground-
    existed.)*
 8. **Credentials are part of the status.** Expiry against the next dispatch window is a line in every
    status; the principal is asked to refresh before the window, with the exact time — never after
-   the stall.
+   the stall. Verify the cause of each credential alert per item, never by category. Just before
+   requesting renewal, confirm insufficient coverage with the step's live probe. During outages run
+   login-independent checks and reuse only fresh, input-matched results; the authorization to launch
+   is read at launch (`enforcement-discipline`).
 
 ## Instantiation
 

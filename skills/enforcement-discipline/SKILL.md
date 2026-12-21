@@ -28,7 +28,7 @@ discipline, the assistant's included, is load-bearing.
   Each refusal is classed when it is written: an integrity failure halts; any other names its
   default path (proceed with what is valid, stamp what was left out, report after), so a rule the
   principal never set cannot idle a stage. *(Receipt: a labeling refusal on two voided groups, the
-  assistant's own rule, held a fine-tune about 4 h.)* A standing approval is recorded where and as the gate reads it (scope, end condition); one the gate cannot match costs a decision per run. *(Receipt: a standing go that named no tag cost about 220 per-run decisions in ten days.)* After adding a cap or a priority, or
+  assistant's own rule, held a fine-tune about 4 h.)* A standing approval is recorded where and as the gate reads it (scope, end condition); one the gate cannot match costs a decision per run. *(Receipt: a standing go that named no tag cost about 220 per-run decisions in ten days.)* The gate reads an approval at the moment of action, not when the plan was built, so a withdrawal also stops work already built under it. *(Receipt: an override withdrawn minutes after a build still rode the built plan to dispatch three hours later.)* After adding a cap or a priority, or
   inserting an item, read the resulting order and confirm the item the next decision needs goes
   first. *(Receipt: a lower-priority run holding a lower queue number took the slot the day's
   deciding run needed.)* A workflow gap, or a lesson that recurs, is closed in the loop, not in a
@@ -46,7 +46,7 @@ discipline, the assistant's included, is load-bearing.
 - **A guard is watched refusing once before it is trusted.** At install, run the case it must
   reject and see the refusal; a guard that has only been seen passing is untested
   (`ground-truth-discipline`, positive case). *(Receipt: a filter guard was inert for a night; the
-  probe that caught it took a minute.)* Watch it refuse through every entry point that carries the same check, with each earlier condition satisfied so every later one is seen to judge (a guard that returns at its first refusal hides the rest). A case the guard cannot measure counts as refused, never skipped. *(Receipts: weakening a check shared by three launchers in one of them passed the whole suite twice; an upload judge stopped at a missing table row, and adding the row exposed two refusals no row could fix.)*
+  probe that caught it took a minute.)* Watch it refuse through every entry point that carries the same check, with each earlier condition satisfied so every later one is seen to judge (a guard that returns at its first refusal hides the rest). A case the guard cannot measure counts as refused, never skipped. *(Receipts: weakening a check shared by three launchers in one of them passed the whole suite twice; an upload judge stopped at a missing table row, and adding the row exposed two refusals no row could fix.)* Construct pass and fail cases at each changed boundary, beyond replay. Test valid overrides through every creation path.
   Before a guard switches from warning to refusing, it is run over everything already queued or in
   flight; what it would refuse is fixed or registered first, or the switch stops the work it was meant
   to guard. *(Receipt: a run-name guard switched from warn to enforce refused two queued training
@@ -63,7 +63,7 @@ discipline, the assistant's included, is load-bearing.
   that changes the result, so two different results never share one; a readable run name stays readable,
   and the settings appear as explicit suffixes. *(Receipt: evaluations of one checkpoint with an input
   on and off got the same tag; the second was refused as "already running" and would otherwise have
-  reused the first's numbers.)* A read of a switch (an input on or off, a flag) records what the subject actually received under each arm, and the grader refuses a pair whose recorded inputs are identical; before its first comparison, a new input is shown to move the output (`ground-truth-discipline`, positive case). *(Receipt: on and off reads of a new input were fed the same frame for days, and 'the model ignores the input' reached the principal before anyone checked the instrument.)*
+  reused the first's numbers.)* Skip only on independently verified, unaltered proof covering all consumer input versions and the originally checked index; otherwise redo if safe. A read of a switch (an input on or off, a flag) records what the subject actually received under each arm, and the grader refuses a pair whose recorded inputs are identical; before its first comparison, a new input is shown to move the output (`ground-truth-discipline`, positive case). *(Receipt: on and off reads of a new input were fed the same frame for days, and 'the model ignores the input' reached the principal before anyone checked the instrument.)*
   The same key binds deferred and named things: a waiter executes only the content it
   verified and refuses if its pointer moved, and an artifact a configuration names is
   write-once (conditional write, content-hash check; a rebuild takes a new name). A reprocess
