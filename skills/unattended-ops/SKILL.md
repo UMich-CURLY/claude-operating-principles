@@ -95,10 +95,10 @@ GPU-hours.
   held, recording nothing and blocking the next round's recording.)*
 - **Size an unattended job against the limit that binds and everything armed beside it.**
   The binding limit is the enforced quota (a per-user or per-group cap), not the machine's
-  visible total, and the load is everything else armed on the machine, not an idle box; the job's own load is its peak working set, not its input total.
+  visible total, and the load is everything else armed on the machine, not an idle box; the job's own load is its peak working set and, on each volume it writes to, everything it writes while it runs, not its input total; a job writing to a shared volume states its expected output, and its watcher alarms on a sustained growth rate as well as the level.
   *(Receipts: the same relabel shards were killed for memory twice, once at a 184 GiB
   group quota while the machine showed 499 GB free; two builds each sized for an idle box
-  overlapped.)*
+  overlapped; a test job cached about 6 GB per item, 16 GB/h, and took a shared disk from 250 to 92 GB free against an 81 GB floor overnight, after its start-time check had passed.)*
   The limit is checked by the code that runs the job, at the moment it runs, on the volume the writes land on: a queued job
   re-checks free space, quotas and every limit the far end enforces (lengths, sizes) before
   its expensive step; a check made at queue time goes stale. *(Receipts: a build queued at
